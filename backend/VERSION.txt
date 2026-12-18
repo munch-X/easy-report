@@ -1,0 +1,4 @@
+package: easy-report
+release: v1.0.0
+kind: windows-install
+built-by: tools/build_release.py

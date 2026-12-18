@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy-report · SQL 报表与大屏</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css?v=13">
+</head>
+<body>
+
+<div id="loginMask" class="login-mask hidden">
+  <div class="login-card">
+    <div class="login-logo" id="loginLogo">E</div>
+    <h2 id="loginTitle">报表系统登录</h2>
+    <p class="muted" id="loginDesc">请输入账号密码后继续使用</p>
+    <div id="loginForm">
+      <label>用户名<input id="loginUser" value="admin" autocomplete="username"></label>
+      <label>密码<input id="loginPass" type="password" autocomplete="current-password"></label>
+      <button class="btn primary block" id="loginBtn">登 录</button>
+    </div>
+    <div id="setupForm" class="hidden">
+      <label>管理员登录名<input id="setupUser" value="admin" autocomplete="off"></label>
+      <label>显示名<input id="setupName" value="系统管理员"></label>
+      <label>密码（至少 8 位）<input id="setupPass" type="password" autocomplete="new-password"></label>
+      <label>确认密码<input id="setupPass2" type="password" autocomplete="new-password"></label>
+      <button class="btn primary block" id="setupBtn">创建管理员并进入</button>
+    </div>
+    <p class="err" id="loginErr"></p>
+    <p class="hint" id="loginHint" style="margin-top:12px"></p>
+  </div>
+</div>
+
+<header id="topbar">
+  <div class="brand">
+    <span class="brand-mark" id="brandMark">E</span>
+    <div><b id="brandName">Easy-report</b><small id="brandSub">SQL 报表与大屏系统</small></div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="top-right">
+    <span class="status-dot"></span><span id="topStatus" class="muted">服务正常</span>
+    <span id="topUser" class="muted"></span>
+    <button class="btn ghost sm" id="btnSettings" title="系统设置">⚙ 设置</button>
+    <button class="btn ghost sm" id="btnLogout" title="退出登录">⏻ 退出</button>
+    <button class="btn ghost sm" id="btnFullscreen" title="全屏">⛶ 全屏</button>
+  </div>
+</header>
+
+<div id="shell">
+  <aside id="sidebar"></aside>
+  <main id="main"></main>
+</div>
+
+<!-- 下钻抽屉 -->
+<div id="drawerMask" class="drawer-mask hidden"></div>
+<aside id="drawer" class="drawer hidden">
+  <div class="drawer-head">
+    <div><b id="drawerTitle">下钻明细</b><small id="drawerSub" class="muted"></small></div>
+    <button class="icon-btn" id="drawerClose">✕</button>
+  </div>
+  <div id="drawerBody" class="drawer-body"></div>
+</aside>
+
+<!-- 通用弹窗 -->
+<div id="modalMask" class="modal-mask hidden">
+  <div class="modal-card">
+    <div class="modal-head"><b id="modalTitle">提示</b><button class="icon-btn" id="modalClose">✕</button></div>
+    <div id="modalBody" class="modal-body"></div>
+    <div id="modalFoot" class="modal-foot"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<div id="loading" class="loading hidden"><span class="spinner"></span><span id="loadingText">加载中…</span></div>
+
+<script>window.__ER_THEME__={{ theme_json|safe }};</script>
+<script src="/static/echarts.min.js?v=13"></script>
+<script src="/static/app.js?v=13"></script>
+</body>
+</html>

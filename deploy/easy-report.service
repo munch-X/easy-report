@@ -1,0 +1,21 @@
+[Unit]
+Description=Easy-report - SQL Report & Dashboard
+After=network.target
+
+[Service]
+Type=simple
+# 安装时 install-service.sh 会把 __ROOT__ 替换为项目实际绝对路径
+WorkingDirectory=__ROOT__
+Environment=PYTHONUNBUFFERED=1
+# 如需自定义端口/数据目录/鉴权，取消下面注释并按需填写
+# Environment=PORT=8090
+# Environment=EASY_REPORT_DATA_DIR=/var/lib/easy-report
+# Environment=EASY_REPORT_AUTH=1
+ExecStart=__ROOT__/.venv/bin/python __ROOT__/backend/app.py
+Restart=always
+RestartSec=3
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target
