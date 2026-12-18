@@ -26,9 +26,41 @@ deploy/dist/
 .DS_Store
 Thumbs.db
 
-# ============ 编辑器 / 工具链目录 ============
+# ============ 编辑器 / IDE ============
+.idea/
+.vscode/
+.fleet/
+.zed/
+.history/
+
+# ============ AI 编码助手 / CLI（本地配置与缓存，勿入库） ============
+# Claude Code / WorkBuddy / Playwright
 .claude/
 .workbuddy/
 .playwright-mcp/
-.idea/
-.vscode/
+# OpenAI Codex CLI / Gemini CLI / Kimi / DeepSeek
+.codex/
+.gemini/
+.kimi/
+.deepseek/
+# AI IDE：Cursor / Windsurf / Trae / Qoder
+.cursor/
+.windsurf/
+.trae/
+.qoder/
+# AI 编码代理：Aider / Cline / Roo Code / Kilo Code / Continue / Copilot
+.aider*
+.cline/
+.roo/
+.kilocode/
+.continue/
+.copilot/
+# 国产助手：通义灵码 / CodeGeeX / 百度 Comate / Tabnine
+.lingma/
+.codegeex/
+.comate/
+.tabnine/
+# 其他工具：Sourcegraph / Replit / Dev Container
+.sourcegraph/
+.replit/
+.devcontainer/
